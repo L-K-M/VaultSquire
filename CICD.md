@@ -7,12 +7,16 @@ The latter is infrastructure, not authorization to distribute the current app.
 prohibit a release, private preview, or distributed artifact while their gates
 remain outstanding.
 
+**Mac jobs.** GitHub has few Mac machines, so the Mac jobs run only for releases and
+when started by hand (`gh workflow run macos-product.yml --ref <branch>`). On pull
+requests and pushes to `main` they are skipped.
+
 ## Workflows
 
 | Workflow | Trigger | Purpose |
 |---|---|---|
 | `repository-hygiene.yml` | Pull requests, pushes to `main`, manual | Portable governance, secret-material, version, and repository checks. |
-| `macos-product.yml` | Pull requests, pushes to `main`, manual, reusable call | Xcode 26.6 tests, three ad-hoc products, binary inspection, and Workstream 1 trend fixtures. |
+| `macos-product.yml` | Manual, reusable call; skipped on pull requests and pushes to `main` | Xcode 26.6 tests, three ad-hoc products, binary inspection, and Workstream 1 trend fixtures. |
 | `release.yml` | Strict release tags once eligible | Re-prove, Developer ID sign, provision, notarize, inspect, attest, and create a draft prerelease. It currently stops at its first gate. |
 | `zai-code-review.yml` | Eligible same-repository pull requests with `glm-review` | Optional external GLM review. |
 
