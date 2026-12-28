@@ -102,6 +102,14 @@ assets exist and are recorded in `ICON_PROVENANCE.md` (derivation tool,
 command, and per-file hashes); its small-size visual review gate remains open,
 and any regeneration must refresh that record.
 
+## Mac checks on GitHub
+
+GitHub has few Mac machines, so its Mac jobs run only for releases and when
+started by hand: `gh workflow run macos-product.yml --ref <branch>`. On pull
+requests they are skipped. After changing code that only a Mac can build, run
+the build and the tests on a Mac before merging, or start the job by hand and
+wait for it.
+
 <!-- shared-rules:start -->
 
 ## Working practices
